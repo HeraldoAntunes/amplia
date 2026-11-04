@@ -8,17 +8,18 @@ Escolha a imagem, defina quantas folhas quer usar e confira a montagem.<br>
 Imprima ou salve o PDF. Livre, gratuito e sem internet.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/feito%20em-Python-3572A5?logo=python&logoColor=white" alt="Feito em Python">
+  <a href="https://github.com/HeraldoAntunes/amplia/releases/tag/v0.6.5-rc.1"><img src="https://img.shields.io/github/v/release/HeraldoAntunes/amplia?include_prereleases&label=pr%C3%A9-lan%C3%A7amento" alt="Pré-lançamento"></a>
+  <img src="https://img.shields.io/badge/situa%C3%A7%C3%A3o-em%20teste-e8590c" alt="Situação: em teste">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue" alt="Licença MIT"></a>
+  <a href="https://doi.org/10.5281/zenodo.23868491"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.23868491.svg" alt="DOI"></a>
+  <a href="https://github.com/HeraldoAntunes/amplia/releases"><img src="https://img.shields.io/github/downloads/HeraldoAntunes/amplia/total?label=downloads" alt="Downloads"></a>
+  <br>
   <a href="#sistemas"><img src="https://img.shields.io/badge/testado%20no-Windows%2011%20%28VM%29-0078D6" alt="Testado no Windows 11 em máquina virtual"></a>
   <img src="https://img.shields.io/badge/internet-n%C3%A3o%20precisa-2b8a3e" alt="Não precisa de internet">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue" alt="Licença MIT"></a>
-  <img src="https://img.shields.io/badge/situa%C3%A7%C3%A3o-em%20teste-e8590c" alt="Situação: em teste">
   <br>
+  <img src="https://img.shields.io/badge/feito%20em-Python-3572A5?logo=python&logoColor=white" alt="Feito em Python">
   <a href="https://github.com/HeraldoAntunes/amplia/actions/workflows/testes.yml"><img src="https://github.com/HeraldoAntunes/amplia/actions/workflows/testes.yml/badge.svg" alt="Testes"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/HeraldoAntunes/amplia"><img src="https://api.scorecard.dev/projects/github.com/HeraldoAntunes/amplia/badge" alt="OpenSSF Scorecard"></a>
-  <a href="https://doi.org/10.5281/zenodo.23868491"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.23868491.svg" alt="DOI"></a>
-  <a href="https://github.com/HeraldoAntunes/amplia/releases/tag/v0.6.5-rc.1"><img src="https://img.shields.io/github/v/release/HeraldoAntunes/amplia?include_prereleases&label=pr%C3%A9-lan%C3%A7amento" alt="Pré-lançamento"></a>
-  <a href="https://github.com/HeraldoAntunes/amplia/releases"><img src="https://img.shields.io/github/downloads/HeraldoAntunes/amplia/total?label=downloads" alt="Downloads"></a>
 </p>
 
 <p align="center">
@@ -77,8 +78,9 @@ Na pasta do download, execute:
 certutil -hashfile Amplia-0.6.5-rc.1-portatil.zip SHA256
 ```
 
-Compare o resultado com a linha do ZIP no arquivo de somas. Os anexos também têm assinatura Sigstore,
-identificada pelos arquivos `.sigstore.json`. Veja a [política de segurança](.github/SECURITY.md).
+Compare o resultado com a linha do ZIP no arquivo de somas. Essa soma (SHA-256) é uma espécie de impressão
+digital do arquivo: se um só byte mudar, ela muda. Os anexos também têm a assinatura digital gratuita do Sigstore
+(arquivos `.sigstore.json`): ela mostra que o arquivo saiu deste repositório pelo GitHub. Quem não vai conferir pode ignorar. Veja a [política de segurança](.github/SECURITY.md).
 
 ## Como é
 
@@ -112,12 +114,20 @@ O [guia de uso](docs/GUIA-DE-USO.md) explica cada etapa.
 - **Abrir imagens:** PNG, JPEG, WebP, BMP e TIFF, com seleção pelas pastas e unidades do Windows.
 - **Escolher o tamanho:** atalhos de uma, quatro ou nove folhas; outras grades por quantidade na horizontal e na vertical.
 - **Usar medidas:** largura e altura do pôster em milímetros, com a imagem inteira, centralizada e sem esticar.
-- **Preparar as folhas:** A4 em pé ou deitadas, borda branca e escolha entre dobrar bordas ou manter folhas inteiras.
+- **Preparar as folhas:** A4 em pé (retrato) ou deitada (paisagem), borda branca e escolha entre dobrar bordas ou manter folhas inteiras.
 - **Conferir antes de imprimir:** prévia do pôster completo, identificação das folhas e visualização de cada página.
 - **Imprimir:** escolha da impressora, intervalo e cópias na janela do Windows, em tamanho real.
 - **Salvar PDF:** uma página por folha A4, mantendo a imagem original no PDF.
-- **Montar o pôster:** códigos A1/A2/B1, guias nas margens, ajuda por modo e mapa de montagem em PDF separado.
-- **Automatizar:** a interface e os comandos JSON usam o mesmo núcleo de imagem e paginação.
+- **Montar o pôster:** cada folha leva um código de posição, guias nas margens, ajuda por modo e mapa de montagem em PDF separado.
+- **Automatizar (para quem programa):** tudo o que a janela faz também pode ser feito por comandos.
+
+### Limites
+
+- **Imagem:** até 40 MB e 40 milhões de pixels (por exemplo, 8000 × 5000).
+- **Pôster:** até 400 folhas, com largura e altura entre 1 cm e 5 m.
+- **Impressão direta:** cada folha vai para a impressora com 300 pontos por polegada. O PDF guarda a imagem original, sem perder qualidade.
+- **Ainda não tem:** ajuste de cores para gráfica (perfis de cor) e recuperação do trabalho depois de fechar o programa.
+  O teste em outro computador físico também está pendente.
 
 ## Imprimir e montar
 
@@ -130,14 +140,16 @@ A faixa verde da prévia não sai na impressão: ela destaca a parte do desenho 
 
 Escolha um dos dois modos em **Folhas → Montagem sem recortar**:
 
-- **Dobrar bordas para trás:** dobre a esquerda nas folhas após a primeira coluna e a borda de cima nas
-  folhas após a primeira linha. A folha nova fica **por cima** da anterior. Tracejado indica a dobra;
+- **Dobrar bordas para trás:** dobre para trás a borda esquerda das folhas a partir da segunda coluna,
+  e a borda de cima das folhas a partir da segunda linha. A folha nova fica **por cima** da anterior. Tracejado indica a dobra;
   os sinais **+** e os desenhos repetidos ajudam a alinhar. Fixe pelo verso.
 - **Folhas inteiras:** encoste os lados do papel, sem cortar, dobrar ou sobrepor. A prévia mostra as
   faixas brancas que permanecem entre os desenhos. Com margens de 10 mm, a faixa interna mede 20 mm.
 
-A1, A2, A3... formam a primeira linha; B1, B2, B3... a segunda. Cada folha identifica sua posição e os
-vizinhos. **Salvar mapa de montagem (PDF)** gera as instruções em um arquivo separado do cartaz.
+Cada folha recebe um código de posição, como no jogo de batalha naval: a letra é a linha e o número é a coluna.
+**A1** é a folha da linha A, coluna 1, no canto de cima à esquerda. Esses códigos não são tamanhos de papel:
+todas as folhas são A4. A1, A2, A3... formam a primeira linha; B1, B2, B3... a segunda. Cada folha identifica
+sua posição e os vizinhos. **Salvar mapa de montagem (PDF)** gera as instruções em um arquivo separado do cartaz.
 O programa distingue a medida do desenho do tamanho dos papéis montados. Veja
 [como montar sem recortar](docs/GUIA-DE-USO.md#montar-sem-recortar).
 
@@ -146,8 +158,8 @@ O programa distingue a medida do desenho do tamanho dos papéis montados. Veja
 ## Sistemas
 
 - **Windows 11 x64:** testado em máquina virtual, com prévia, PDF, impressão virtual e o portátil extraído em outra pasta.
-- **CI no GitHub:** compila e testa o portátil em Windows Server 2025.
-- **Linux pelo código-fonte:** Python 3.11 ou mais recente, com Tkinter para a interface. A validação inicial de instalação e PDF usou Ubuntu 24.04 e uma imagem Debian 12 com Python 3.11. [Relatório da validação Linux](https://github.com/HeraldoAntunes/amplia/blob/7fb4336a56efec12959e2d69d8f6b683cd7ce88d/docs/VALIDACAO-LINUX.md).
+- **Testes automáticos no GitHub:** a cada mudança, o portátil é montado e testado num Windows de servidor (Windows Server 2025).
+- **Linux pelo código-fonte:** Python 3.11 ou mais recente, com Tkinter (a biblioteca de janelas que acompanha o Python) para a interface. A validação inicial de instalação e PDF usou Ubuntu 24.04 e uma imagem Debian 12 com Python 3.11. [Relatório da validação Linux](https://github.com/HeraldoAntunes/amplia/blob/7fb4336a56efec12959e2d69d8f6b683cd7ce88d/docs/VALIDACAO-LINUX.md).
 - **macOS:** teste pendente. A impressão direta integrada usa o Windows. No Linux, salve o PDF e imprima pelo leitor do sistema.
 
 ### Usar pelo código no Linux
@@ -170,9 +182,7 @@ criar o ambiente virtual. Outra opção é usar Ubuntu 24.04, cujo Python do
 sistema já atende ao requisito. O [Pillow 13](https://pypi.org/project/pillow/13.0.0/)
 exige Python 3.11 ou mais recente. O portátil para Windows já inclui Python.
 
-O portátil inclui o runtime necessário. Aceita até **40 MiB e 40 milhões de pixels por imagem**, pôsteres de
-até **400 folhas** e dimensões entre **10 e 5000 mm**. A impressão direta usa raster de 300 dpi; o PDF preserva
-a imagem original. Gestão de cor ICC, recuperação de projeto e teste físico em outro computador permanecem pendentes.
+Os limites de imagem e de tamanho são os mesmos no Windows e no Linux; veja [Limites](#limites).
 
 ## Atalhos de teclado
 
@@ -217,7 +227,7 @@ com a versão e os passos para reproduzir, sem imagens pessoais ou dados sensív
 ## Tecnologias
 
 - **Núcleo:** Python, com comandos estruturados para abrir a imagem, calcular a grade, gerar prévias e exportar PDF.
-- **Interface:** Tk, em janela própria do Windows.
+- **Interface:** Tk (a biblioteca de janelas que acompanha o Python), em janela própria do Windows.
 - **Imagem e PDF:** Pillow e ReportLab. As licenças dos componentes acompanham a distribuição.
 - **Impressão:** APIs do Windows e as mesmas posições de imagem, margens e sobreposição do núcleo.
 - **Portátil:** lançadores em C e runtime Python incluído, sem exigir uma instalação de Python no computador.

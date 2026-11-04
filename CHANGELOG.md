@@ -2,6 +2,12 @@
 
 ## Em desenvolvimento
 
+## Próxima versão · em preparação
+
+- README e guia: selos em três linhas; códigos de posição das folhas (A1, B1...) explicados, para não
+  serem confundidos com tamanhos de papel; seção Limites em linguagem simples; explicação curta de
+  Tkinter, SHA-256 e Sigstore. Sem mudança no programa.
+
 ## 0.6.5 · Candidata local para testes
 
 - Preserva o brilho de imagens PNG e TIFF em tons de cinza de 16 bits.

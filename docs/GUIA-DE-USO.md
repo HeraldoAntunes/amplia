@@ -53,7 +53,8 @@ modo muda a divisão da imagem e pode mudar o tamanho do desenho. Não misture
 folhas impressas em modos ou configurações diferentes.
 
 Cada folha traz um código: **A1, A2, A3...** na primeira linha; **B1, B2, B3...**
-na segunda. A letra é a linha e o número é a coluna. O número de impressão,
+na segunda. A letra é a linha e o número é a coluna, como no jogo de batalha naval.
+Esses códigos indicam a posição, não o tamanho do papel: todas as folhas são A4. O número de impressão,
 como **FOLHA 2/6**, aparece junto. A indicação **CIMA** ajuda a manter todas
 as folhas na orientação correta. Imprima em uma face, sem frente e verso.
 
@@ -126,8 +127,8 @@ Veja o [contrato de comandos](COMANDOS.md).
 
 - **Há instalador?** Esta preparação oferece somente a pasta portátil.
 - **Procura atualizações?** Não há consulta automática. As candidatas estão no GitHub, no endereço informado no README.
-- **Funciona em outro sistema?** A validação automatizada usa Windows 11 em VM e Windows Server 2025 na CI;
-  Para Linux pelo código-fonte, consulte os requisitos de Python e Tkinter no README.
+- **Funciona em outro sistema?** Os testes automáticos rodam num Windows 11 de testes (máquina virtual) e num Windows de servidor no GitHub.
+  Para Linux pelo código-fonte, consulte os requisitos de Python e Tkinter (a biblioteca de janelas do Python) no README.
   macOS e outro computador físico continuam pendentes.
 - **A ampliação ficou borrada?** A qualidade depende da resolução da imagem.
   O comando de estado informa a resolução efetiva e avisos abaixo de 100 dpi.
@@ -149,8 +150,8 @@ antes de enviar folhas. A impressão direta usa 300 dpi e as mesmas posições,
 margens e sobreposição do núcleo. Cada página é desenhada separadamente.
 
 **Salvar PDF** continua independente da impressão: nome e pasta só são usados
-para salvar o arquivo. O PDF preserva a imagem original, sem o raster intermediário
-de 300 dpi da impressão direta. O envio ao Windows não comprova a saída em papel;
+para salvar o arquivo. O PDF preserva a imagem original, sem a cópia em pontos
+de 300 dpi (pontos por polegada) que a impressão direta prepara. O envio ao Windows não comprova a saída em papel;
 confira a fila de impressão. A qualidade e a cor dependem da impressora e do driver.
 
 O Python incluído serve somente para executar o Amplia. Não é uma instalação
