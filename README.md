@@ -176,11 +176,23 @@ python -m pip install -r requirements.txt
 python amplia_desktop.py
 ```
 
-No **Ubuntu 22.04**, o Python padrão é 3.10. Use um Python 3.11 ou mais recente
-com Tkinter instalado em paralelo e use o comando desse interpretador para
-criar o ambiente virtual. Outra opção é usar Ubuntu 24.04, cujo Python do
-sistema já atende ao requisito. O [Pillow 13](https://pypi.org/project/pillow/13.0.0/)
-exige Python 3.11 ou mais recente. O portátil para Windows já inclui Python.
+O Amplia exige **Python 3.11 ou mais recente**. Com um Python mais antigo, ele não abre e
+explica o que fazer. O [Pillow 13](https://pypi.org/project/pillow/13.0.0/), que o Amplia usa
+para as imagens, tem a mesma exigência.
+
+No **Ubuntu 22.04**, que vem com o Python 3.10, o caminho mais simples e confiável é atualizar
+o sistema para o **Ubuntu 24.04**, que já traz um Python mais novo:
+
+```sh
+sudo do-release-upgrade
+```
+
+Depois, instale `python3-venv` e `python3-tk` e prepare o ambiente como acima. Não recomendamos
+instalar o Python 3.11 à parte no 22.04. Nos [pacotes do Ubuntu 22.04](https://packages.ubuntu.com/jammy-updates/python3.11), o `python3.11` oficial é só a
+prévia 3.11.0~rc1 e não traz Tkinter próprio. O [PPA deadsnakes](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa)
+não publica `python3.11-tk` para o 22.04 e avisa que não garante atualizações de segurança.
+Ubuntu 24.04, Debian 12 e outras distribuições com Python 3.11 ou mais recente funcionam como descrito acima.
+O portátil para Windows já inclui o Python.
 
 Os limites de imagem e de tamanho são os mesmos no Windows e no Linux; veja [Limites](#limites).
 

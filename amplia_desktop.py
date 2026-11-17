@@ -10,12 +10,13 @@ import io
 import json
 from pathlib import Path
 import sys
+# O núcleo vem primeiro: ele confere o Python 3.11 antes de Tkinter e Pillow e explica como resolver.
+from amplia import Amplia, VERSAO
 import tkinter as tk
 from tkinter import messagebox, ttk
 from amplia_picker import NativePicker
 
 from PIL import Image, ImageDraw, ImageFont, ImageTk
-from amplia import Amplia, VERSAO
 
 BASE = Path(__file__).resolve().parent
 GREEN = '#1f6e43'

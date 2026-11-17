@@ -7,6 +7,8 @@
 - README e guia: selos em três linhas; códigos de posição das folhas (A1, B1...) explicados, para não
   serem confundidos com tamanhos de papel; seção Limites em linguagem simples; explicação curta de
   Tkinter, SHA-256 e Sigstore. Sem mudança no programa.
+- Exige Python 3.11 ou mais recente pelo código no Linux. Com Python mais antigo, o Amplia não abre e
+  explica em linguagem simples qual versão precisa; no Ubuntu 22.04, orienta atualizar para o 24.04.
 
 ## 0.6.5 · Candidata local para testes
 

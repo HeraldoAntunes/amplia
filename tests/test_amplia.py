@@ -388,5 +388,40 @@ class ImageInputTests(unittest.TestCase):
                     self.assertEqual(engine.state(), original)
 
 
+class PythonMinimoTests(unittest.TestCase):
+    """Python 3.11 ou mais recente é exigido; o aviso sai antes de Pillow e Tkinter, sem abrir janela."""
+
+    def test_aviso_explica_versao_e_caminho_no_ubuntu_22(self):
+        from amplia import aviso_python_antigo
+        aviso = aviso_python_antigo((3, 10))
+        for trecho in ('Python 3.11 ou mais recente', 'Python 3.10', 'Ubuntu 22.04', 'Ubuntu 24.04',
+                       'sudo do-release-upgrade', 'python3-tk', 'pacote portátil'):
+            self.assertIn(trecho, aviso)
+        self.assertIn('Python 3.9', aviso_python_antigo((3, 9, 18)))
+
+    def test_versoes_atendidas_nao_avisam(self):
+        from amplia import aviso_python_antigo
+        for versao in ((3, 11), (3, 12, 3), (3, 14), (4, 0)):
+            self.assertIsNone(aviso_python_antigo(versao))
+        self.assertIsNone(aviso_python_antigo())
+
+    def test_python_antigo_para_antes_de_carregar_pillow_e_tkinter(self):
+        for modulo in ('amplia', 'amplia_desktop'):
+            codigo = ('import sys\n'
+                      'sys.version_info = (3, 10, 12, "final", 0)\n'
+                      'try:\n'
+                      f'    import {modulo}\n'
+                      'except SystemExit as saida:\n'
+                      '    print(saida.code)\n'
+                      '    print("PIL" in sys.modules, "tkinter" in sys.modules)\n')
+            feito = subprocess.run([sys.executable, '-c', codigo], cwd=ROOT, capture_output=True,
+                                   text=True, encoding='utf-8', timeout=60,
+                                   env={**os.environ, 'PYTHONIOENCODING': 'utf-8'})
+            self.assertEqual(feito.returncode, 0, feito.stderr)
+            self.assertIn('O Amplia precisa do Python 3.11 ou mais recente', feito.stdout, modulo)
+            self.assertIn('Python 3.10.', feito.stdout)
+            self.assertTrue(feito.stdout.rstrip().endswith('False False'), modulo)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

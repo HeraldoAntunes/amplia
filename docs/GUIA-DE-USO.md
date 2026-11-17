@@ -128,7 +128,8 @@ Veja o [contrato de comandos](COMANDOS.md).
 - **Há instalador?** Esta preparação oferece somente a pasta portátil.
 - **Procura atualizações?** Não há consulta automática. As candidatas estão no GitHub, no endereço informado no README.
 - **Funciona em outro sistema?** Os testes automáticos rodam num Windows 11 de testes (máquina virtual) e num Windows de servidor no GitHub.
-  Para Linux pelo código-fonte, consulte os requisitos de Python e Tkinter (a biblioteca de janelas do Python) no README.
+  Para Linux pelo código-fonte, é preciso Python 3.11 ou mais recente e Tkinter (a biblioteca de janelas do Python).
+  No Ubuntu 22.04, que vem com o Python 3.10, atualize para o Ubuntu 24.04; o README explica como.
   macOS e outro computador físico continuam pendentes.
 - **A ampliação ficou borrada?** A qualidade depende da resolução da imagem.
   O comando de estado informa a resolução efetiva e avisos abaixo de 100 dpi.

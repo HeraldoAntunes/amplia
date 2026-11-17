@@ -19,6 +19,27 @@ import threading
 import warnings
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+PYTHON_MINIMO = (3, 11)
+
+
+def aviso_python_antigo(versao=None):
+    """Devolve um aviso em linguagem simples quando o Python é antigo demais; senão, None."""
+    versao = tuple(sys.version_info[:2] if versao is None else versao)[:2]
+    if versao >= PYTHON_MINIMO:
+        return None
+    return (f'O Amplia precisa do Python 3.11 ou mais recente, e este computador está usando o Python '
+            f'{versao[0]}.{versao[1]}.\n'
+            'No Ubuntu 22.04, que vem com o Python 3.10, o caminho mais simples é atualizar para o Ubuntu 24.04,\n'
+            'que já traz um Python mais novo: rode "sudo do-release-upgrade" e siga as perguntas.\n'
+            'Depois, instale python3-venv e python3-tk e prepare o ambiente de novo, como explica o README.\n'
+            'Em outro Linux, instale um Python 3.11 ou mais recente pelo gerenciador de pacotes do sistema.\n'
+            'No Windows, use o pacote portátil, que já traz o Python.')
+
+
+# Confere antes de carregar o Pillow, que também exige Python 3.11 e daria um erro difícil de entender.
+if aviso_python_antigo() is not None:
+    sys.exit(aviso_python_antigo())
+
 from PIL import Image, ImageDraw, ImageFont, ImageMath, ImageOps, UnidentifiedImageError
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
