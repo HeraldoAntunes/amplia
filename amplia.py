@@ -219,7 +219,7 @@ class Amplia:
                                      'A sessão fica na memória; não há recuperação automática após fechar.',
                                      'O PDF e as prévias só são gravados nos destinos solicitados.'],
                         uso_ia='Desenvolvimento com assistência do Codex, da OpenAI, sob direção humana.',
-                        terceiros=['Python e Tcl/Tk', 'Pillow', 'ReportLab', 'chardet', 'Runtime Microsoft'],
+                        terceiros=['Python e Tcl/Tk', 'Pillow', 'ReportLab', 'charset-normalizer', 'Runtime Microsoft'],
                         aviso_marcas='As marcas citadas pertencem aos seus donos; o Amplia é um projeto independente, sem vínculo com elas.',
                         distribuicao='Versão em teste. Fontes e candidatas no GitHub; sem instalador ou atualização automática.')
         if command == 'comandos.listar':

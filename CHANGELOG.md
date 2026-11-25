@@ -9,6 +9,11 @@
   Tkinter, SHA-256 e Sigstore. Sem mudança no programa.
 - Exige Python 3.11 ou mais recente pelo código no Linux. Com Python mais antigo, o Amplia não abre e
   explica em linguagem simples qual versão precisa; no Ubuntu 22.04, orienta atualizar para o 24.04.
+- Atualiza o ReportLab de 4.1.0 para 5.1.0. Os PDFs saem iguais, página por página; mudam só as
+  propriedades internas do arquivo. O ReportLab 5 troca o chardet pelo charset-normalizer (MIT), que
+  passa a acompanhar o portátil no lugar do chardet.
+- Testes: PyMuPDF 2.0, importado pelo nome atual (`pymupdf`). Testes automáticos no GitHub com
+  actions/setup-python 7.1.0.
 
 ## 0.6.5 · Candidata local para testes
 

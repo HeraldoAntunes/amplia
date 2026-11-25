@@ -28,8 +28,8 @@ Inventário do portátil conferido em 01/11/2026 (Python 3.14.7):
   apenas por integrarem o Pillow. Este software utiliza o FreeType, do
   FreeType Project, sob a FreeType License reproduzida nesse arquivo.
   Os avisos acompanham também a pasta licencas.
-- ReportLab 4.1.0: BSD, com licença em
-  runtime/Lib/site-packages/reportlab-4.1.0.dist-info/LICENSE. A distribuição também
+- ReportLab 5.1.0: BSD, com licença em
+  runtime/Lib/site-packages/reportlab-5.1.0.dist-info/licenses/LICENSE. A distribuição também
   contém fontes sob licenças próprias, preservadas integralmente:
   - Bitstream Vera: licença Bitstream Vera, em fonts/bitstream-vera-license.txt.
   - Dark Garden: GPL-2.0-or-later com exceção de incorporação de fontes,
@@ -39,8 +39,9 @@ Inventário do portátil conferido em 01/11/2026 (Python 3.14.7):
     A exceção e os avisos devem permanecer com os arquivos correspondentes.
   - Fontes Type 1 incluídas pelo ReportLab: consultar fonts/00readme.txt e
     os avisos do próprio pacote; não são declaradas como fontes MIT do Amplia.
-- chardet 7.4.3: metadados identificam 0BSD; licença em
-  runtime/Lib/site-packages/chardet-7.4.3.dist-info/licenses/LICENSE.
+- charset-normalizer 3.5.3: MIT, com licença em
+  runtime/Lib/site-packages/charset_normalizer-3.5.3.dist-info/licenses/LICENSE.
+  É dependência do ReportLab 5, que deixou de usar o chardet.
 - DLLs de runtime Microsoft incluídas com Python: componentes de terceiros,
   sujeitos às condições de redistribuição da distribuição Python/Windows.
 

@@ -86,7 +86,7 @@ def main():
     if versions != [expected_pillow]:
         raise SystemExit(f'Pillow do runtime difere da montagem validada ({expected_pillow}). '
                          'Prepare um ambiente isolado; nenhuma dependência foi instalada.')
-    required = ['PIL', 'reportlab', 'chardet']
+    required = ['PIL', 'reportlab', 'charset_normalizer']
     packages = {name: Path(importlib.util.find_spec(name).origin).parent for name in required}
     TARGET.mkdir(parents=True, exist_ok=True)
     app = TARGET / 'app'; app.mkdir(exist_ok=True)
@@ -103,7 +103,7 @@ def main():
             copy_tree(source, site / source.name)
             for extra in source.parent.glob(name.lower() + '*.libs'):
                 copy_tree(extra, site / extra.name)
-        for dist_name in ['Pillow', 'reportlab', 'chardet']:
+        for dist_name in ['Pillow', 'reportlab', 'charset-normalizer']:
             distribution = importlib.metadata.distribution(dist_name)
             for item in distribution.files or []:
                 if '.dist-info' in str(item) and ('LICENSE' in str(item).upper() or 'COPYING' in str(item).upper() or str(item).endswith('METADATA')):
