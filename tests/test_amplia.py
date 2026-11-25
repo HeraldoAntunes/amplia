@@ -51,6 +51,21 @@ class Fixture(unittest.TestCase):
 
 
 class CoreTests(Fixture):
+    def test_pdf_metadata_names_program_version_without_personal_data(self):
+        from amplia import VERSAO
+        destino = self.directory / 'metadados.pdf'
+        self.call('pdf.exportar', caminho=str(destino))
+        lidos = {'pôster': PdfReader(destino).metadata, 'mapa': PdfReader(io.BytesIO(self.engine.map_pdf_bytes())).metadata}
+        proibidos = [str(ROOT), str(self.directory), str(Path.home()), Path.home().name, os.environ.get('USERNAME', ''),
+                     os.environ.get('USER', ''), 'anonymous', 'Heraldo']
+        for nome, meta in lidos.items():
+            self.assertEqual(meta.creator, f'Amplia {VERSAO}', nome)
+            self.assertEqual(meta.author, 'Amplia', nome)
+            self.assertTrue(meta.title.startswith('Amplia - '), nome)
+            for chave, valor in meta.items():
+                for termo in filter(None, proibidos):
+                    self.assertNotIn(termo.lower(), str(valor).lower(), (nome, chave))
+
     def test_catalog_and_state(self):
         catalog = self.call('comandos.listar')['comandos']
         self.assertIn('pdf.exportar', catalog)

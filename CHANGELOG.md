@@ -12,6 +12,8 @@
 - Atualiza o ReportLab de 4.1.0 para 5.1.0. Os PDFs saem iguais, página por página; mudam só as
   propriedades internas do arquivo. O ReportLab 5 troca o chardet pelo charset-normalizer (MIT), que
   passa a acompanhar o portátil no lugar do chardet.
+- Os PDFs informam o programa e a versão no campo Criador (por exemplo, "Amplia 1.0.0"), sem nome de
+  pessoa nem caminho do computador.
 - Testes: PyMuPDF 2.0, importado pelo nome atual (`pymupdf`). Testes automáticos no GitHub com
   actions/setup-python 7.1.0.
 

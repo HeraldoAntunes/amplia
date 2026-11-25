@@ -615,6 +615,7 @@ class Amplia:
         pdf = canvas.Canvas(output, pagesize=(pw * MM, ph * MM), invariant=True, pageCompression=1)
         pdf.setTitle('Amplia - pôster em folhas A4')
         pdf.setAuthor('Amplia')
+        pdf.setCreator(f'Amplia {VERSAO}')  # sem nome de pessoa nem caminho do computador
         reader = ImageReader(self.image)
         for page in layout['folhas']:
             pdf.saveState()
@@ -653,6 +654,7 @@ class Amplia:
         pdf = canvas.Canvas(output, pagesize=(210 * MM, 297 * MM), invariant=True)
         pdf.setTitle('Amplia - mapa de montagem')
         pdf.setAuthor('Amplia')
+        pdf.setCreator(f'Amplia {VERSAO}')
         def text(x, y, value, size=10, bold=False):
             pdf.setFont('Helvetica-Bold' if bold else 'Helvetica', size)
             pdf.drawString(x * MM, (297-y) * MM, value)
