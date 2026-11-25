@@ -5,4 +5,4 @@ reportlab==5.1.0
 charset-normalizer==3.5.3
 # Somente testes; não entram no aplicativo distribuído.
 pypdf==6.21.4
-PyMuPDF==1.27.2.3
+PyMuPDF==2.0

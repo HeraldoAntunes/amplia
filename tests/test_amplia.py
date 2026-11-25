@@ -196,7 +196,7 @@ class CoreTests(Fixture):
     def test_pdf_render_margin_overlap_scale_and_page_preview(self):
         # PyMuPDF é apenas ferramenta de teste já existente, não dependência do aplicativo.
         try:
-            import fitz
+            import pymupdf as fitz  # nome atual; "fitz" gera aviso no PyMuPDF 2
         except ImportError:
             self.skipTest('PyMuPDF indisponível para inspeção de pixels.')
         self.call('poster.configurar', largura_mm=380, altura_mm=554, sobreposicao_mm=10, marcas=False)
