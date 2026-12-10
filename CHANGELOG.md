@@ -15,7 +15,7 @@
 - Os PDFs informam o programa e a versão no campo Criador (por exemplo, "Amplia 1.0.0"), sem nome de
   pessoa nem caminho do computador.
 - Testes: PyMuPDF 2.0, importado pelo nome atual (`pymupdf`). Testes automáticos no GitHub com
-  actions/setup-python 7.1.0.
+  actions/setup-python 7.1.0, ossf/scorecard-action 2.6.0 e sigstore/cosign-installer 4.1.4 (Cosign 3.1.5).
 
 ## 0.6.5 · Candidata local para testes
 
