@@ -1,6 +1,12 @@
 <!-- Amplia · © 2026 Heraldo Antunes · SPDX-License-Identifier: MIT -->
 # Validação do Amplia em outras distribuições Linux
 
+> **Nota posterior (10/12/2026).** Os defeitos N1, N2 e N3 foram corrigidos na 0.6.5: cinza de 16 bits
+> mantém os tons, nomes em Latin-1 não derrubam mais o `--stdio`, e arquivo ausente ou pasta têm códigos
+> próprios (`IMAGEM_NAO_ENCONTRADA` e `IMAGEM_NAO_E_ARQUIVO`). Os quatro testes de
+> `test_defeitos_distros.py` passaram no Linux com a 0.6.5. O D1 citado abaixo foi decidido em 17/11/2026:
+> o Amplia exige Python 3.11 ou mais recente. O texto abaixo fica como registro da 0.6.1-rc.1.
+
 Relatório da Gestão dos Programas Livres. Ramo `validacao-linux-distros`, criado a partir da tag
 **v0.6.1-rc.1** (commit `edf5213`). **Nenhum arquivo do programa foi alterado.** Os defeitos estão
 descritos, não corrigidos. Os defeitos D1 a D3 do ramo `validacao-linux` (Python 3.10 no Ubuntu 22.04,

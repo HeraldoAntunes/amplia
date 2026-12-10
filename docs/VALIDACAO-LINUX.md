@@ -1,6 +1,10 @@
 <!-- Amplia · © 2026 Heraldo Antunes · SPDX-License-Identifier: MIT -->
 # Validação do Amplia no Linux
 
+> **Nota posterior (10/12/2026).** O defeito D1 foi decidido em 17/11/2026: o Amplia exige Python 3.11
+> ou mais recente. Com Python mais antigo, ele não abre e explica o que fazer; no Ubuntu 22.04, a
+> orientação é atualizar para o Ubuntu 24.04 (veja o README). O texto abaixo fica como registro da 0.6.1.
+
 Relatório da Gestão dos Programas Livres, feito a pedido do professor Heraldo.
 Este ramo (`validacao-linux`) só traz este relatório e três capturas de tela.
 **Nenhum arquivo do programa foi alterado.** Os defeitos estão descritos, não corrigidos.
